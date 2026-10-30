@@ -110,6 +110,7 @@ references/
   operations.md             loaded when: deployment, caching, infrastructure, observability
   rule-design.md            contributor reference — never loaded at runtime
 install.sh                  profile-aware installer + drift check (--check) + updater (--update)
+agents/                     role cards (subagents) — model + effort pinned per role; installed to <target>/agents/
 scripts/
   check-consistency.sh      doc/rule gate (--self-test proves each check red on a broken copy)
   check-install.sh          installer profile/stale gate (--self-test proves the same)
