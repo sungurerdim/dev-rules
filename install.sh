@@ -39,7 +39,6 @@ case "$profile" in ""|lean|portable|floor) ;; *) echo "unknown profile: $profile
 rules_dir="$target/rules"
 refs_dir="$target/dev-rules-references"
 stamp_file="$refs_dir/VERSION"
-agents_dir="$target/agents"   # role cards (subagents); every profile installs them
 
 stamped_profile() { [ -f "$stamp_file" ] && sed -n 's/.*profile=\([a-z]*\).*/\1/p' "$stamp_file" | head -n 1; }
 effective_profile() {
@@ -65,10 +64,6 @@ expected_pairs() {
     floor)
       echo "floor.md|$rules_dir/dev-rules.md" ;;
   esac
-  local card
-  for card in "$repo"/agents/*.md; do
-    [ -f "$card" ] && echo "agents/$(basename "$card")|$agents_dir/$(basename "$card")"
-  done
 }
 # Paths another profile — or the pre-installer manual-copy layout — leaves behind. Anything listed
 # here that the active profile does not claim is removed on install and reported STALE by --check,
@@ -88,7 +83,7 @@ tmp=$(mktemp -d); trap '[ -n "$tmp" ] && rm -rf "$tmp"' EXIT
 
 do_install() {
   local p=$1 pair src dst n=0
-  mkdir -p "$rules_dir" "$refs_dir" "$agents_dir"
+  mkdir -p "$rules_dir" "$refs_dir"
   for pair in $(stale_paths); do
     if ! expected_pairs "$p" | grep -Fq "|$pair"; then rm -f "$pair"; fi
   done
