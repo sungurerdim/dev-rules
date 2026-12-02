@@ -1,5 +1,11 @@
 # dev-rules
 
+> **Archived in December 2026. This project is no longer maintained.**
+>
+> dev-rules was written to stop mistakes earlier AI coding models made often. Current models and their harnesses already cover most of these rules, so repeating them adds little.
+>
+> What still earns its place is mechanical enforcement, a check the machine runs, and not more prose for the model. The rules stay here under the MIT license for anyone who wants to read or reuse them.
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Works with](https://img.shields.io/badge/works_with-Claude_Code_·_Cursor_·_Copilot_·_Windsurf_·_Codex_·_Aider-green)
 
